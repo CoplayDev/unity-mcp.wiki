@@ -36,21 +36,17 @@ Key objectives driving our development include:
 
 ---
 
-## Current Focus / Next Release (v1.1 / v2.0?)
+## Current Focus / Next Release (v5.0)
 
-We are currently focused on a significant **refactoring of the Python Server Installation Process**. The target is to decouple the Python server from the Unity package, installing it as a standalone application managed by `uv`. This aims to resolve numerous configuration issues and simplify setup.
+We are currently focused on improving the **plugin installation process**. Our goal is to be on the Unity Asset Store. As such, we need to make the plugin as self-contained as possible. That means, the user is guided to install dependencies like Git, Python and `uv` within the plugin so they can successfully use it.
 
-**Target:** Aiming for completion in **mid-April 2025**.
+**Target:** Aiming for completion in **early October 2025**.
 
 Key items being actively worked on or planned for this cycle:
 
-*   🏗️ **Architecture:** Design and implement the standalone Python server installation and management mechanism (likely leveraging `uv`). [#Owner's Priority]
-*   🏗️ **Architecture:** Update `UnityMcpBridge` (C#) to detect, connect to, and manage the *external* Python server, removing internal server startup logic. [#Owner's Priority]
-*   📄 **Docs:** Revise `README.md` and potentially add Wiki pages detailing the new installation and setup procedure. (Related: Review/update based on #78)
-*   🐛 **Bug Fix:** Resolve installation/path issues potentially caused by the current bundled approach (Related: #60, #21).
-*   🐛 **Bug Fix:** Address Windows-specific installation command issues (Related: #66).
-*   🐛 **Bug Fix:** Investigate and potentially fix connection issues like SocketExceptions after script compilation (Related: #54).
-*   🧪 **Tests:** Add basic tests for the new installation and connection mechanism.
+* 🧹 **Tech Debt/Refactoring:** Use typed parameters/classes instead of a JSON object in the tool parameters
+* 🧹 **Tech Debt/Refactoring:** Return typed classes instead of a Python dictionaries in the MCP server
+* 📄 **Docs:** Update docs to make it clear how to add new tools
 
 *Legend: ✨ Feature, 🐛 Bug Fix, 📈 Improvement, 📄 Docs, 🧪 Tests, 🧹 Tech Debt/Refactoring, 🏗️ Architecture*
 
@@ -62,15 +58,10 @@ Following the installation refactor, our focus will shift to **Stabilization, Co
 
 Planned items include (priorities may change):
 
-*   ✨ **Feature:** Add UI/Mechanism to configure connection to Azure OpenAI (Related: #64).
-*   ✨ **Feature:** Explore persisting the MCP window state (Related: #67).
-*   📈 **Improvement:** Address remaining configuration difficulties for Cursor and Claude Desktop (Related: #77, #76, #61, #57, #20).
-*   📈 **Improvement:** Investigate performance bottlenecks, especially in large scenes (Related: #73).
-*   📈 **Improvement:** Add `UnityMCP.Editor.asmdef` for better project structure/compilation times (Related: #52).
-*   📈 **Improvement:** Add Chinese language support (Related: #62).
-*   📈 **Improvement:** Refine class loading via reflection (Related: #56, #55).
-*   🐛 **Bug Fix:** Address non-critical Python server errors during import (Related: #29).
-*   📄 **Docs:** Improve documentation for getting started with Cursor (Related: #20).
+*   ✨ **Feature:** UI refresh with UI toolkit, and being transparent of the changes on Unity's side
+*   🧹 **Tech Debt/Refactoring:** Utilize resources and prompts so MCP clients can perform better
+*   🐛 Fix for shader generation #290
+*   ✨ **Feature:** Prepare and upload to Unity Asset Store (#6).
 
 ---
 
@@ -78,18 +69,9 @@ Planned items include (priorities may change):
 
 These are items we aim to tackle further out. Details and priorities are less defined.
 
-*   **Theme: New Editor Interactions & Integrations**
-    *   ✨ **Feature:** Implement function to revise existing code (#75).
-    *   ✨ **Feature:** Implement function to import models via path (#74).
-    *   ✨ **Feature:** Explore Runtime MCP Operation (#58).
-    *   ✨ **Feature:** Add HDRP support (#27).
-    *   ✨ **Feature:** Add Trae AI Integration (#65).
-    *   ✨ **Feature:** Add Windsurf/Rodin auto-integration (#28, #18).
-*   **Theme: Quality of Life & Workflow**
-    *   ✨ **Feature:** Option to auto-approve tool calls (#31).
-    *   📈 **Improvement:** Explore ways to reduce context sent to LLM (#30).
-*   **Theme: Distribution**
-    *   ✨ **Feature:** Prepare and upload to Unity Asset Store (#6).
+*   ✨ **Feature:** Explore Runtime MCP Operation (#58).
+*   📈 **Improvement:** Explore ways to reduce context sent to LLM (#287).
+*   📈 **Improvement:** Incorporate screenshots into LLM decision making
 
 ---
 
@@ -97,10 +79,10 @@ These are items we aim to tackle further out. Details and priorities are less de
 
 This section captures bigger ideas or major features that are further down the line (>6-9 months) or require significant research/design.
 
-*   Overhaul the Editor Window UI for better usability.
 *   Create more auto-configurations to support for additional MCP clients.
-*   More sophisticated scene analysis and manipulation tools.
-*   Comprehensive automated testing suite.
+*   Add more play mode functionality
+*   Add prompt templates to speed up multiple 2D and 3D workflows
+*   ✨ **Feature:** Add HDRP support (#27).
 
 ---
 
@@ -116,7 +98,7 @@ These are ideas that have been suggested or considered but are not currently pla
 
 For details on past releases and completed work, please see:
 
-*   **[Releases Page](https://github.com/justinpbarnett/unity-mcp/releases)**
+*   **[Releases Page](https://github.com/CoplayDev/unity-mcp/releases)**
 
 ---
 
@@ -124,10 +106,10 @@ For details on past releases and completed work, please see:
 
 Your feedback and contributions are crucial! Here's how you can get involved:
 
-1.  **Discuss Ideas:** Use **[GitHub Discussions](https://github.com/justinpbarnett/unity-mcp/discussions)** or open an issue with the `enhancement` or `discussion` label to discuss roadmap items or propose new ideas.
-2.  **Request Features:** For specific, well-defined feature requests, please **[open a new issue](https://github.com/justinpbarnett/unity-mcp/issues/new)** using the "Feature Request" template. Check existing issues first!
-3.  **Report Bugs:** If you find a bug, please **[open a bug report](https://github.com/justinpbarnett/unity-mcp/issues/new)**. Provide clear steps to reproduce.
-4.  **Contribute Code/Docs:** Check our **[README.md](https://github.com/justinpbarnett/unity-mcp/blob/master/README.md#Contributing)** guide for details. Look for issues tagged `help wanted` or `good first issue`. Review open **[Pull Requests](https://github.com/justinpbarnett/unity-mcp/pulls)**.
+1.  **Discuss Ideas:** Use **[GitHub Discussions](https://github.com/CoplayDev/unity-mcp/discussions)** or open an issue with the `enhancement` or `discussion` label to discuss roadmap items or propose new ideas.
+2.  **Request Features:** For specific, well-defined feature requests, please **[open a new issue](https://github.com/CoplayDev/unity-mcp/issues/new)** using the "Feature Request" template. Check existing issues first!
+3.  **Report Bugs:** If you find a bug, please **[open a bug report](https://github.com/CoplayDev/unity-mcp/issues/new)**. Provide clear steps to reproduce.
+4.  **Contribute Code/Docs:** Check our **[README.md](https://github.com/CoplayDev/unity-mcp/blob/master/README.md#Contributing)** guide for details. Look for issues tagged `help wanted` or `good first issue`. Review open **[Pull Requests](https://github.com/CoplayDev/unity-mcp/pulls)**.
 5.  **Comment on Issues/PRs:** Provide feedback directly on the issues and pull requests linked in the roadmap sections above.
 
 ---
