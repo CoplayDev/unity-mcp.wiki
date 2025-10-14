@@ -1,6 +1,6 @@
-# Unity MCP - Project Roadmap
+# MCP for Unity - Project Roadmap
 
-Welcome to the **Unity MCP** roadmap! This document outlines our high-level goals, priorities, and planned features for the project. It's intended to give users and contributors insight into where the project is heading, enabling seamless communication between the Unity Editor and LLM tools like Claude Desktop and Cursor via the Model Context Protocol (MCP).
+Welcome to the **MCP for Unity** roadmap! This document outlines our high-level goals, priorities, and planned features for the project. It's intended to give users and contributors insight into where the project is heading, enabling seamless communication between the Unity Editor and LLM tools like Claude Desktop and Cursor via the Model Context Protocol (MCP).
 
 **Please Note:** This roadmap is a living document and reflects our current plans and priorities. These are subject to change based on community feedback, unforeseen challenges, or shifts in project direction. Timelines are estimates and not guarantees. The dates on linked issues/PRs may reflect when they were opened, not necessarily the target completion date.
 
@@ -24,7 +24,7 @@ Welcome to the **Unity MCP** roadmap! This document outlines our high-level goal
 
 ## Overall Vision & Goals
 
-Our primary goal for **Unity MCP** is to provide a robust, flexible, and easy-to-use bridge and MCP server enabling powerful interactions between the Unity Editor and other MCP clients.
+Our primary goal for **MCP for Unity** is to provide a robust, flexible, and easy-to-use bridge and MCP server enabling powerful interactions between the Unity Editor and other MCP clients.
 
 Key objectives driving our development include:
 
@@ -116,6 +116,6 @@ Your feedback and contributions are crucial! Here's how you can get involved:
 
 ## Disclaimer
 
-This roadmap provides a high-level overview of potential future direction for **Unity MCP**. It is not a commitment or guarantee. Priorities and timelines may change significantly based on various factors including (but not limited to) community feedback, resource availability, technical challenges, and strategic shifts. We will strive to keep this document updated but please refer to specific GitHub Issues and Milestones for the most granular, up-to-date status.
+This roadmap provides a high-level overview of potential future direction for **MCP for Unity**. It is not a commitment or guarantee. Priorities and timelines may change significantly based on various factors including (but not limited to) community feedback, resource availability, technical challenges, and strategic shifts. We will strive to keep this document updated but please refer to specific GitHub Issues and Milestones for the most granular, up-to-date status.
 
 ---
