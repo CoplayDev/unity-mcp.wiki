@@ -77,6 +77,7 @@ These are items we aim to tackle further out. Details and priorities are less de
 * ✨ Explore Runtime MCP Operation ([#58](https://github.com/CoplayDev/unity-mcp/issues/58)).
 * 🏗️ Dependency Injection to improve testability
 * 📈 Incorporate screenshots into LLM decision making
+* ✨ Explore adding GenAI plugins for 2D and 3D assets
 
 ---
 
