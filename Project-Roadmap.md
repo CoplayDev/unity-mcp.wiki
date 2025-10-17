@@ -78,6 +78,7 @@ These are items we aim to tackle further out. Details and priorities are less de
 * 🏗️ Dependency Injection to improve testability
 * 📈 Incorporate screenshots into LLM decision making
 * ✨ Explore adding GenAI plugins for 2D and 3D assets
+* ✨ Fully support TCP and HTTP connections to the MCP Server
 
 ---
 
