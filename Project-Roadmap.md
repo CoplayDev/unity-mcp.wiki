@@ -1,3 +1,13 @@
+Draft notes:
+
+- Marcus, HTTP Server Auth, MCP server list, game jam promotion
+- Martin, CLI + speed improvements/token efficiency
+- David, customer driven improvements
+
+Further questions: how do we manage script editing, custom tools at runtime (long term fun task)
+Task: redesign documentation
+Clean up actions
+
 # MCP for Unity - Project Roadmap
 
 Welcome to the **MCP for Unity** roadmap! This document outlines our high-level goals, priorities, and planned features for the project. It's intended to give users and contributors insight into where the project is heading, enabling seamless communication between the Unity Editor and LLM tools like Claude Desktop and Cursor via the Model Context Protocol (MCP).
