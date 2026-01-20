@@ -1,18 +1,6 @@
-Draft notes:
-
-- Marcus, HTTP Server Auth, MCP server list, game jam promotion
-- Martin, CLI + speed improvements/token efficiency
-- David, customer driven improvements
-
-Further questions: how do we manage script editing, custom tools at runtime (long term fun task)
-Task: redesign documentation
-Clean up actions
-
 # MCP for Unity - Project Roadmap
 
-Welcome to the **MCP for Unity** roadmap! This document outlines our high-level goals, priorities, and planned features for the project. It's intended to give users and contributors insight into where the project is heading, enabling seamless communication between the Unity Editor and LLM tools like Claude Desktop and Cursor via the Model Context Protocol (MCP).
-
-**Please Note:** This roadmap is a living document and reflects our current plans and priorities. These are subject to change based on community feedback, unforeseen challenges, or shifts in project direction. Timelines are estimates and not guarantees. The dates on linked issues/PRs may reflect when they were opened, not necessarily the target completion date.
+Welcome to the **MCP for Unity** roadmap! This document outlines our high-level goals, priorities, and planned features. It is a living document and will evolve with community feedback, technical discoveries, and shifting priorities.
 
 **Want to contribute or discuss the roadmap?** We'd love your input! Please see the [How to Contribute or Provide Feedback](#how-to-contribute-or-provide-feedback) section below.
 
@@ -38,45 +26,42 @@ Our primary goal for **MCP for Unity** is to provide a robust, flexible, and eas
 
 Key objectives driving our development include:
 
-* **Goal 1: Improve Distribution and Setup:** We're available on GitHub and OpenUPM, we're working towards being available on the Unity Asset Store.
-* **Goal 2: Enhance Stability & Performance:** Ensure reliable communication and efficient handling of commands, especially in large projects.
-* **Goal 3: Expand Features & Integrations:** Add more Tools, leverage Resources and Prompts, support more Unity features (like HDRP), and integrate with more AI services/tools.
-* **Goal 4: Improve User & Developer Experience:** Enhance documentation, provide better feedback/error handling, and support community contributions like localization.
-* **Goal 5: Increase Maintainability & Testability:** Refine the architecture and add tests to ensure long-term health.
+Our primary goal for MCP for Unity is to provide a robust, flexible, and easy-to-use bridge between the Unity Editor and external MCP clients (Claude Desktop, Cursor, and beyond).
+
+Key objectives:
+
+* Goal 1: **Make onboarding effortless** - Setting up the MCP server is a known pain point for the ecosystem and this project, we're going to make it easier to get started
+* Goal 2: **Improve speed & efficiency** - Reduce latency and token usage for faster workflows
+* Goal 3: **Expand integrations** - More MCP clients, better MCP server discovery, improved auth
+* Goal 4: **Improve developer experience** - Clean APIs, clearer docs, and maintainable architecture
+* Goal 5: **Align with real user needs** - Prioritize community and customer-driven improvements from feedback
 
 ---
 
-## Current Focus / Next Release (v7)
+## Current Focus / Next Release (v10)
 
 ```
 Legend: ✨ Feature, 🐛 Bug Fix, 📈 Improvement, 📄 Docs, 🧪 Tests, 🧹 Tech Debt/Refactoring, 🏗️ Architecture
 ```
 
-We are currently focused on becoming available on the **Unity Asset Store**. On the Asset Store, we cannot include executables or redirect users to get them. As such, we need to make the plugin as self-contained as possible. That means, the user cannot received errors for not having dependencies like Git, Python and `uv`, and they needs to be some measure of working functionality without them.
+v10 is focused on usability, trust, and speed. Our main goal is to ensure the MCP server is more performant i.e. help AI tools choose the right function tools, and call them in the right way. We also want to improve the security of the HTTP server for remote usage.
 
-We've submitted a few times but Unity has rejected us. We'll do our best to see it through! This is currently being tracked in [#285](https://github.com/CoplayDev/unity-mcp/issues/285)
-
-**Target:** Aiming for completion in **early November 2025**. Of course, this depends on Unity as much as it depends on us.
-
+**Target:** Aiming for completion in **early February 2026**
 
 Key items being actively worked on or planned for this cycle:
 
-* 🧹 Return typed classes instead of a Python dictionaries in the MCP server
-* ✨ Prepare and upload to Unity Asset Store [#6](https://github.com/CoplayDev/unity-mcp/issues/6)
-* ✨ [COMMUNITY] Support GitHub Copilot in Jetbrains [#312](https://github.com/CoplayDev/unity-mcp/pull/312)
-* ✨ [COMMUNITY] Custom tools [#309](https://github.com/CoplayDev/unity-mcp/pull/309)
-* 🐛 Fix connections to Codex on Windows [#315](https://github.com/CoplayDev/unity-mcp/issues/315), [#319](https://github.com/CoplayDev/unity-mcp/issues/319), related [#311](https://github.com/CoplayDev/unity-mcp/issues/311)
-* 📈 Paginate and optimize scene hierarchy (and make it a resource) [#317](https://github.com/CoplayDev/unity-mcp/issues/317)
-* 📈 Paginate and optimize read console (and make it a resource) [#302](https://github.com/CoplayDev/unity-mcp/issues/302)
-* 🐛 Fix testing suite [#300](https://github.com/CoplayDev/unity-mcp/issues/300)
-* 📈 Address shader warning [#290](https://github.com/CoplayDev/unity-mcp/issues/290)
+* 🧹 Documentation overhaul to improve clarity, onboarding, and discoverability
+* ✨ [COMMUNITY] HTTP Server Authentication [#312](https://github.com/CoplayDev/unity-mcp/issues/433)
+* ✨ Flag to make custom tools available globally or by project [#416](https://github.com/CoplayDev/unity-mcp/issues/416)
+* 🐛 Fix high resource costs when not in use [#577](https://github.com/CoplayDev/unity-mcp/issues/577)
+* 📈 Use MCP for Unity via the CLI [#544](https://github.com/CoplayDev/unity-mcp/pull/544)
+
 ---
 
 ## Short-Term Plans
 
-* 🧹 Use less static classes and create more services 
-* 🧹 Use typed parameters/classes instead of a JSON object in the tool parameters
-* 📈 Utilize resources and prompts so MCP clients can perform better [#287](https://github.com/CoplayDev/unity-mcp/issues/287)
+* 📈 OpenCode Support [#498](https://github.com/CoplayDev/unity-mcp/pull/498)
+* 🧪 Consider using OpenCode for evaluations
 
 ---
 
@@ -85,10 +70,8 @@ Key items being actively worked on or planned for this cycle:
 These are items we aim to tackle further out. Details and priorities are less defined.
 
 * ✨ Explore Runtime MCP Operation ([#58](https://github.com/CoplayDev/unity-mcp/issues/58)).
-* 🏗️ Dependency Injection to improve testability
-* 📈 Incorporate screenshots into LLM decision making
 * ✨ Explore adding GenAI plugins for 2D and 3D assets
-* ✨ Fully support TCP and HTTP connections to the MCP Server
+* 🧹 Re-evaluate script editing capabilities and consolidate
 
 ---
 
@@ -96,9 +79,8 @@ These are items we aim to tackle further out. Details and priorities are less de
 
 This section captures bigger ideas or major features that are further down the line (>6-9 months) or require significant research/design.
 
-* 📈 Create more auto-configurations to support for additional MCP clients.
+* 🏗️ Dependency Injection to improve testability
 * ✨ Add more play mode functionality - support MCP during runtime with custom tools would allow for LLMs to interact with user created games/experiences
-* ✨ Add HDRP support (#27).
 
 ---
 
