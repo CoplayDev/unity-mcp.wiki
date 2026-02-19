@@ -9,8 +9,7 @@ Welcome to the **MCP for Unity** roadmap! This document outlines our high-level 
 ## Table of Contents
 
 * [Overall Vision & Goals](#overall-vision--goals)
-* [Current Focus / Next Release](#current-focus--next-release)
-* [Short-Term Plans](#short-term-plans-post-installation-overhaul)
+* [Current Focus](#current-focus)
 * [Mid-Term Plans](#mid-term-plans)
 * [Long-Term Ideas & Future Directions](#long-term-ideas--future-directions)
 * [Maybe / Icebox / Backlog](#maybe--icebox--backlog)
@@ -22,15 +21,11 @@ Welcome to the **MCP for Unity** roadmap! This document outlines our high-level 
 
 ## Overall Vision & Goals
 
-Our primary goal for **MCP for Unity** is to provide a robust, flexible, and easy-to-use bridge and MCP server enabling powerful interactions between the Unity Editor and other MCP clients.
-
-Key objectives driving our development include:
-
 Our primary goal for MCP for Unity is to provide a robust, flexible, and easy-to-use bridge between the Unity Editor and external MCP clients (Claude Desktop, Cursor, and beyond).
 
 Key objectives:
 
-* Goal 1: **Make onboarding effortless** - Setting up the MCP server is a known pain point for the ecosystem and this project, we're going to make it easier to get started
+* Goal 1: **Make onboarding effortless** - Setting up the MCP server is a known pain point for the ecosystem and this project; we're going to make it easier to get started
 * Goal 2: **Improve speed & efficiency** - Reduce latency and token usage for faster workflows
 * Goal 3: **Expand integrations** - More MCP clients, better MCP server discovery, improved auth
 * Goal 4: **Improve developer experience** - Clean APIs, clearer docs, and maintainable architecture
@@ -38,30 +33,15 @@ Key objectives:
 
 ---
 
-## Current Focus / Next Release (v10)
+## Current Focus
 
 ```
 Legend: ✨ Feature, 🐛 Bug Fix, 📈 Improvement, 📄 Docs, 🧪 Tests, 🧹 Tech Debt/Refactoring, 🏗️ Architecture
 ```
 
-v10 is focused on usability, trust, and speed. Our main goal is to ensure the MCP server is more performant i.e. help AI tools choose the right function tools, and call them in the right way. We also want to improve the security of the HTTP server for remote usage.
-
-**Target:** Aiming for completion in **early February 2026**
-
-Key items being actively worked on or planned for this cycle:
-
-* 🧹 Documentation overhaul to improve clarity, onboarding, and discoverability
-* ✨ [COMMUNITY] HTTP Server Authentication [#312](https://github.com/CoplayDev/unity-mcp/issues/433)
-* ✨ Flag to make custom tools available globally or by project [#416](https://github.com/CoplayDev/unity-mcp/issues/416)
-* 🐛 Fix high resource costs when not in use [#577](https://github.com/CoplayDev/unity-mcp/issues/577)
-* 📈 Use MCP for Unity via the CLI [#544](https://github.com/CoplayDev/unity-mcp/pull/544)
-
----
-
-## Short-Term Plans
-
-* 📈 OpenCode Support [#498](https://github.com/CoplayDev/unity-mcp/pull/498)
-* 🧪 Consider using OpenCode for evaluations
+* 📄 Documentation overhaul to improve clarity, onboarding, and discoverability
+* 📈 Per-call instance routing — target specific Unity instances on any tool call ([#772](https://github.com/CoplayDev/unity-mcp/pull/772))
+* 🐛 Code Coverage dependency guard for fresh installs ([#540](https://github.com/CoplayDev/unity-mcp/issues/540))
 
 ---
 
@@ -69,8 +49,8 @@ Key items being actively worked on or planned for this cycle:
 
 These are items we aim to tackle further out. Details and priorities are less defined.
 
-* ✨ Explore Runtime MCP Operation ([#58](https://github.com/CoplayDev/unity-mcp/issues/58)).
-* ✨ Explore adding GenAI plugins for 2D and 3D assets
+* ✨ Explore Runtime MCP Operation ([Discussion #781](https://github.com/CoplayDev/unity-mcp/discussions/781))
+* ✨ Explore adding GenAI plugins for 2D and 3D assets ([Discussion #778](https://github.com/CoplayDev/unity-mcp/discussions/778))
 * 🧹 Re-evaluate script editing capabilities and consolidate
 
 ---
@@ -88,16 +68,23 @@ This section captures bigger ideas or major features that are further down the l
 
 These are ideas that have been suggested or considered but are not currently planned for active development. They might be revisited later.
 
-* Visual scripting integration (e.g., Bolt/PlayMaker).
+* Visual scripting integration (e.g., Bolt/PlayMaker)
 * 🧪 Test coverage for Tools, networking and ideally end-to-end
+* 📈 Docker support for running the MCP server ([Discussion #776](https://github.com/CoplayDev/unity-mcp/discussions/776))
+* 📈 Tool search / tool filtering to reduce context ([Discussion #777](https://github.com/CoplayDev/unity-mcp/discussions/777))
 
 ---
 
 ## Recently Completed
 
-For details on past releases and completed work, please see:
+* ✨ Per-call `unity_instance` routing via tool arguments ([#772](https://github.com/CoplayDev/unity-mcp/pull/772)) — supersedes CLI flags approach
+* ✨ HTTP Server Authentication ([#433](https://github.com/CoplayDev/unity-mcp/issues/433))
+* ✨ Flag to make custom tools available globally or by project ([#416](https://github.com/CoplayDev/unity-mcp/issues/416))
+* 🐛 Fix high resource costs when not in use ([#577](https://github.com/CoplayDev/unity-mcp/issues/577))
+* 📈 Use MCP for Unity via the CLI ([#544](https://github.com/CoplayDev/unity-mcp/pull/544))
+* 📈 OpenCode Support ([#498](https://github.com/CoplayDev/unity-mcp/pull/498))
 
-* **[Releases Page](https://github.com/CoplayDev/unity-mcp/releases)**
+For details on past releases, see the **[Releases Page](https://github.com/CoplayDev/unity-mcp/releases)**.
 
 ---
 
@@ -105,7 +92,7 @@ For details on past releases and completed work, please see:
 
 Your feedback and contributions are crucial! Here's how you can get involved:
 
-1. **Discuss Ideas:** Use **[GitHub Discussions](https://github.com/CoplayDev/unity-mcp/discussions)** or open an issue with the `enhancement` or `discussion` label to discuss roadmap items or propose new ideas.
+1. **Discuss Ideas:** Use **[GitHub Discussions](https://github.com/CoplayDev/unity-mcp/discussions)** to discuss roadmap items or propose new ideas.
 2. **Request Features:** For specific, well-defined feature requests, please **[open a new issue](https://github.com/CoplayDev/unity-mcp/issues/new)** using the "Feature Request" template. **Check existing issues first!**
 3. **Report Bugs:** If you find a bug, please **[open a bug report](https://github.com/CoplayDev/unity-mcp/issues/new)**. Provide clear steps to reproduce.
 4. **Contribute Code/Docs:** Check our **[README.md](https://github.com/CoplayDev/unity-mcp/blob/master/README.md#Contributing)** guide for details. Look for issues tagged `help wanted` or `good first issue`. Review open **[Pull Requests](https://github.com/CoplayDev/unity-mcp/pulls)**.
